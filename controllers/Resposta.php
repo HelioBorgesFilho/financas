@@ -21,9 +21,9 @@ class Resposta {
 
             'cadastrarFormaPagamento' => ['email' => 'Informe o e-mail.', 'tipo' => 'Escolha o tipo da forma de pagamento.'],
 
-            'lancamento' => ['tipo' => 'Escolha um tipo.', 'descricao' => 'Escolha uma descrição.', 'local' => 'Escolha uma descrição.', 'valor_centavos' => 'Escolha uma descrição.', 'forma_pagamento_id' => 'Escolha uma descrição.', 'data' => 'Escolha uma descrição.', 'categoria' => 'Escolha uma descrição.', 'em_nome_de_id' => 'Escolha uma descrição.', 'lancado_por_id' => 'Escolha uma descrição.'],
+            'despesa' => ['tipo' => 'Escolha um tipo.', 'descricao' => 'Escolha uma descrição.', 'local' => 'Escolha uma descrição.', 'valor_centavos' => 'Campo é um numero inteiro.', 'forma_pagamento_id' => 'Campo é um numero inteiro.', 'data' => 'Escolha uma descrição.', 'categoria' => 'Campo é um numero inteiro.', 'em_nome_de_id' => 'Campo é um numero inteiro.', 'lancado_por_id' => 'Campo é um numero inteiro.'],
 
-            'despesa' => ['tipo' => 'Escolha uma descrição.', 'descricao' => 'Escolha uma descrição.', 'valor_centavos' => 'Escolha uma descrição.', 'data' => 'Escolha uma descrição.', 'categoria' => 'Escolha uma descrição.', 'em_nome_de_id' => 'Escolha uma descrição.', 'lancado_por_id' => 'Escolha uma descrição.'],
+            'receita' => ['tipo' => 'Escolha uma descrição.', 'descricao' => 'Escolha uma descrição.', 'valor_centavos' => 'Campo é um numero inteiro.', 'data' => 'Escolha uma descrição.', 'categoria' => 'Campo é um numero inteiro.', 'em_nome_de_id' => 'Campo é um numero inteiro.', 'lancado_por_id' => 'Campo é um numero inteiro.'],
         ];
 
         $mensagem = '';
@@ -44,13 +44,13 @@ class Resposta {
         return $mensagem;
     }
 
-    public function modeloRespostaErro(int $codigo, $mensagem, ?string $motivo = null, ?string $acao = null, $campos = null): array {
+    public function modeloRespostaErro(int $codigo, $mensagem, ?string $status = null, ?string $acao = null, $campos = null): array {
 
         $respostaErro = ['erro' => ['mensagem' => $mensagem]];
 
-        if($motivo != null){
+        if($status != null){
 
-            $respostaErro = ['erro' => ['motivo' => $motivo,'mensagem' => $mensagem]];
+            $respostaErro = ['erro' => ['codigo' => $status,'mensagem' => $mensagem]];
         }       
 
         if($campos){

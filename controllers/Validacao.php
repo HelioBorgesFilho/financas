@@ -10,8 +10,8 @@ class Validacao {
             'cadastro' => ['nome' => 'obrigatorio', 'email' => 'obrigatorio', 'senha' => 'obrigatorio'],
             'login' => ['nome' => 'obrigatorio', 'email' => 'obrigatorio', 'senha' => 'obrigatorio'],
             'cadastrarFormaPagamento' => ['nome' => 'obrigatorio', 'tipo' => 'obrigatorio'],
-            'lancamento' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'local' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'forma_pagamento_id' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
-            'despesa' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
+            'despesa' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'local' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'forma_pagamento_id' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
+            'receita' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
         ];
 
         $campoSelecionado = [];
@@ -31,6 +31,30 @@ class Validacao {
                     $campoSelecionado[$posicao] = '';
                 }
             }        
+        }
+
+        $validado = empty($campoSelecionado) ? true : false;
+
+        return ['validado' => $validado, 'dados' => $campoSelecionado];
+    }
+
+    public function camposInt(string $requisicao, array $dados){
+
+        $campos = [
+
+            'despesa' => ['valor_centavos', 'forma_pagamento_id', 'categoria', 'em_nome_de_id', 'lancado_por_id'],
+
+            'receita' => ['valor_centavos', 'categoria', 'em_nome_de_id', 'lancado_por_id'],
+        ];
+
+        $campoSelecionado = [];
+
+        foreach($campos[$requisicao] as $campo){
+
+            if(!is_int($dados[$campo])){
+
+                $campoSelecionado[$campo] = '';
+            }
         }
 
         $validado = empty($campoSelecionado) ? true : false;
