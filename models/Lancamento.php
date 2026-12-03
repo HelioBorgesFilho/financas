@@ -42,16 +42,16 @@ class Lancamento
             $sql = 'INSERT INTO lancamentos (tipo, descricao, local, forma_pagamento_id, data, data_edicao, categoria_id, usuario_lancamento_id, usuario_atrubuido_id, repeticao, comprovante_ids) VALUES (:tipo, :descricao, :local, :forma_pagamento_id, :data, :data_edicao, :categoria_id, :usuario_lancamento_id, :usuario_atrubuido_id, :repeticao, :comprovante_ids)';
 
             $stmt = $this->db->prepare($sql);
-            $status = $stmt->execute([
+            $stmt->execute([
                 ':tipo' => $data['tipo'],
                 ':descricao' => $data['descricao'],
                 ':local' => $data['local'],
                 ':forma_pagamento_id' => $data['forma_pagamento_id'],
                 ':data' => $data['data'],
-                ':data_edicao' => $data['data_edicao'],
-                ':categoria_id' => $data['categoria_id'],
-                ':usuario_lancamento_id' => $data['usuario_lancamento_id'],
-                ':usuario_atrubuido_id' => $data['usuario_atrubuido_id'],
+                ':data_edicao' => $data['data'],
+                ':categoria_id' => $data['categoria'],
+                ':usuario_lancamento_id' => $data['em_nome_de_id'],
+                ':usuario_atrubuido_id' => $data['lancado_por_id'],
                 ':repeticao' => $data['repeticao'],
                 ':comprovante_ids' => $data['comprovante_ids']
             ]);
