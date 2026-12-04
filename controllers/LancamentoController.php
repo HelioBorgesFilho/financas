@@ -33,7 +33,7 @@ class LancamentoController
 
                     $dataEscolhida = explode('-', $data['data']);
 
-                    if (count($dataEscolhida) == 3) {
+                    if (count($dataEscolhida) == 3 && strlen($dataEscolhida[0]) == 2 && strlen($dataEscolhida[1]) == 2 && strlen($dataEscolhida[2]) == 4 ) {
 
                         $LancamentoService = new LancamentoService;
 

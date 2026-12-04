@@ -39,12 +39,13 @@ class Lancamento
     public function salvar($data)
     {
         try {
-            $sql = 'INSERT INTO lancamentos (tipo, descricao, local, forma_pagamento_id, data, data_edicao, categoria_id, usuario_lancamento_id, usuario_atrubuido_id, repeticao, comprovante_ids) VALUES (:tipo, :descricao, :local, :forma_pagamento_id, :data, :data_edicao, :categoria_id, :usuario_lancamento_id, :usuario_atrubuido_id, :repeticao, :comprovante_ids)';
+            $sql = 'INSERT INTO lancamentos (tipo, descricao, valor_centavos, local, forma_pagamento_id, data, data_edicao, categoria_id, usuario_lancamento_id, usuario_atrubuido_id, repeticao, comprovante_ids) VALUES (:tipo, :descricao, :valor_centavos, :local, :forma_pagamento_id, :data, :data_edicao, :categoria_id, :usuario_lancamento_id, :usuario_atrubuido_id, :repeticao, :comprovante_ids)';
 
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
                 ':tipo' => $data['tipo'],
                 ':descricao' => $data['descricao'],
+                ':valor_centavos' => $data['valor_centavos'],
                 ':local' => $data['local'],
                 ':forma_pagamento_id' => $data['forma_pagamento_id'],
                 ':data' => $data['data'],
