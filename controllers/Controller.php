@@ -27,16 +27,21 @@ class Controller
 
         switch ($option) {
 
-            case 'familia':
+            case 'getCategoria':
 
-                $return = $AuthMiddleware->handle();
+                $acesso = $AuthMiddleware->validarAcesso();
 
-                if ($return['status']) {
+                if ($acesso['status']) {
 
-                    $resposta = $Resposta->resposta(200, $return['mensagem']);
+                    $CategoriaController = new CategoriaController;
+
+                    $resposta = $CategoriaController->listaUsuario();
                 } else {
 
-                    $resposta = $Resposta->resposta(401, $return['mensagem']);
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
                 }
 
                 break;
@@ -151,6 +156,25 @@ class Controller
                     $LancamentoController = new LancamentoController;
 
                     $resposta = $LancamentoController->verificarLancamento($data);
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'novaCategorias':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $CategoriaController = new CategoriaController;
+
+                    $resposta = $CategoriaController->lancarCategoria($data);
                 } else {
 
                     return $Resposta->modeloRespostaErro(
