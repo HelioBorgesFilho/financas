@@ -18,7 +18,7 @@ class LancamentoService
 
                 $CategoriaLancamento = new CategoriaLancamento;
 
-                $listar = $CategoriaLancamento->listar($_SESSION['usuario_id'], $data['categoria']);
+                $listar = $CategoriaLancamento->listar($_SESSION['usuario_id']);
 
                 if (!empty($listar)) {
 
