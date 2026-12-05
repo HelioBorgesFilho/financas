@@ -141,6 +141,17 @@ switch ($method) {
                 }
                 break;
 
+            case 'categorias':
+
+                if ($numberOfRoute === 2) {
+
+                    $response = $controller->mainController('novaCategorias', $content);
+                } else {
+                    $response = $controller->mainController('error');
+                }
+
+                break;
+
             default:
 
                 $response = $controller->mainController('error');
@@ -167,7 +178,7 @@ switch ($method) {
 
                 if ($numberOfRoute === 2) {
 
-                    $response = $controller->resposta(200, '/categorias'); // teste, remover depois
+                    $response = $controller->mainController('getCategoria'); // teste, remover depois
 
                 } else {
                     $response = $controller->mainController('error');

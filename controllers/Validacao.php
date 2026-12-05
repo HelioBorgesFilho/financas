@@ -12,6 +12,7 @@ class Validacao {
             'cadastrarFormaPagamento' => ['nome' => 'obrigatorio', 'tipo' => 'obrigatorio'],
             'despesa' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'local' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'forma_pagamento_id' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
             'receita' => ['tipo' => 'obrigatorio', 'descricao' => 'obrigatorio', 'valor_centavos' => 'obrigatorio', 'data' => 'obrigatorio', 'categoria' => 'obrigatorio', 'em_nome_de_id' => 'obrigatorio', 'lancado_por_id' => 'obrigatorio'],
+            'categoria' => ['nome' => 'obrigatorio', 'tipo' => 'obrigatorio'],
         ];
 
         $campoSelecionado = [];

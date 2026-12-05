@@ -13,20 +13,31 @@ class CategoriaLancamento {
         $this->db = Database::getConnection();
     }
     
-    public function listar(int $id, int $categoriaId) : array {
+    public function listar(int $id) : array {
 
         $sql = 'SELECT *
-        FROM categoria_lancamentos
-        WHERE usuario_criador_id = :usuario_id
-          AND codigo = :categoria_id';
+        FROM categoria_lancamentos WHERE codigo IS NULL OR usuario_criador_id = :usuario_id ORDER BY (codigo IS NULL) ASC, codigo ASC';
 
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':usuario_id', $id, \PDO::PARAM_INT);
-        $stmt->bindValue(':categoria_id', $categoriaId, \PDO::PARAM_INT);
         $stmt->execute();
 
-        $test = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 
-        return $test;
+    public function cadastrarCategoria(int $idUsuario, array $data) {
+
+        $sql = 'INSERT INTO categoria_lancamentos (nome, tipo, codigo, usuario_criador_id, data) VALUES (:nome, :tipo, :codigo, :usuario_criador_id, :data)';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':nome', $data['nome']);
+        $stmt->bindValue(':tipo', $data['tipo']);
+        $stmt->bindValue(':codigo', $data['codigo']);
+        $stmt->bindValue(':usuario_criador_id', $idUsuario);
+        $stmt->bindValue(':data', time());
+
+        $stmt->execute();
+
+        return $this->db->lastInsertId();
     }
 }
