@@ -3,14 +3,28 @@
 namespace services;
 
 use models\CategoriaLancamento;
+use models\Usuarios;
+use models\Lancamento;
 
 class CategoriaService {
 
-    public function lancarCategoria(array $data) : array {
+    public function novaCategoria(array $data) : array {
 
-        $CategoriaLancamento = new CategoriaLancamento;
+        $Usuarios = new Usuarios;
 
         $idUsuario = $_SESSION['usuario_id'];
+
+        if($data['grupo_familia'] != 0){
+
+            $grupoUsuario = $Usuarios->detalhes($idUsuario);
+
+            if($grupoUsuario['id_familia'] != $data['grupo_familia']){
+
+                return ['codigo' => 403, 'mensagem' => 'Usuario não pertence ao grupo familia informado.', 'status' => 'categoria_duplicada']; 
+            }
+        }
+
+        $CategoriaLancamento = new CategoriaLancamento;       
 
         $listar = $CategoriaLancamento->listar($idUsuario);
 
@@ -54,9 +68,89 @@ class CategoriaService {
 
             $cadastrarCategoria = $CategoriaLancamento->cadastrarCategoria($idUsuario, $data);
 
-            return ['codigo' => 200, 'mensagem' => ['id' => $cadastrarCategoria, 'nome' => $data['nome'], 'tipo' => $data['tipo'], 'padrao' => false]];
+            return ['codigo' => 200, 'mensagem' => ['id' => $cadastrarCategoria, 'codigo' => $data['codigo'], 'nome' => $data['nome'], 'tipo' => $data['tipo'], 'padrao' => false]];
         }
 
-        return ['codigo' => 401, 'mensagem' => 'Já existe uma categoria de ' . $data['tipo'] .' com esse nome.', 'status' => 'categoria_duplicada'];
+        return ['codigo' => 409, 'mensagem' => 'Já existe uma categoria de ' . $data['tipo'] .' com esse nome.', 'status' => 'categoria_duplicada'];
+    }
+
+    public function atualizarCategoria(int $idCodigo, array $data) {
+
+        $idUsuario = $_SESSION['usuario_id'];
+
+        $CategoriaLancamento = new CategoriaLancamento;       
+
+        $listar = $CategoriaLancamento->listar($idUsuario);
+
+        foreach($listar as $lista){
+
+            if($data['nome'] == $lista['nome']){
+
+                return ['codigo' => 409, 'mensagem' => 'Nome de categoria já existe.', 'status' => 'categoria_duplicada'];
+            }
+        }
+
+        $data['codigo'] = trim($data['codigo']);
+        $data['nome'] = trim($data['nome']);
+
+        foreach($listar as $lista){
+
+            if($lista['codigo'] == $idCodigo){
+
+                $editado = $CategoriaLancamento->edicao($idUsuario, $lista['id'] ,$data);
+
+                if($editado['status']){
+
+                    return ['codigo' => 200, 'mensagem' => $editado['mensagem']];
+                }
+
+                return ['codigo' => 500, 'mensagem' => $editado['mensagem']];
+            }
+        }
+
+        return ['codigo' => 404, 'mensagem' => 'Categoria não encontrada.', 'status' => 'nao_encontrado'];
+    }
+
+    public function excluirCategoria(int $id, int $idUsuario){
+
+        $CategoriaLancamento = new CategoriaLancamento;       
+
+        $listar = $CategoriaLancamento->listar($idUsuario);
+
+        $categoriaExite = false;
+
+        foreach($listar as $lista){
+
+            if($lista['codigo'] === null && $lista['id'] == $id){
+
+                return ['codigo' => 403, 'mensagem' => 'As categorias padrão não podem ser apagadas.', 'motivo' => 'erro_lancamento'];
+            }
+            if($lista['codigo'] !== null && $lista['id'] == $id){
+
+                $categoriaExite = true;
+            }
+        }
+
+        if ($categoriaExite) {
+
+            $Lancamento = new Lancamento;
+
+            $lancamentos = $Lancamento->detalhes($idUsuario);
+
+            if (!empty($lancamentos['dados'])) {
+
+                foreach($lancamentos['dados'] as $lista){
+
+                    if($lista['usuario_lancamento_id'] == $idUsuario && $lista['categoria_id'] == $id){
+
+                        return $CategoriaLancamento->marcarComoDeletada($id);
+                    }
+                }
+                return ['codigo' => 422, 'mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento']; 
+            }
+            return $CategoriaLancamento->excluirDefinitivamente($id);
+        }
+        
+        return ['codigo' => 422, 'mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento'];       
     }
 }

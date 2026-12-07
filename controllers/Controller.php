@@ -27,7 +27,7 @@ class Controller
 
         switch ($option) {
 
-            case 'getCategoria':
+            case 'getCategoriaDespesa':
 
                 $acesso = $AuthMiddleware->validarAcesso();
 
@@ -35,7 +35,26 @@ class Controller
 
                     $CategoriaController = new CategoriaController;
 
-                    $resposta = $CategoriaController->listaUsuario();
+                    $resposta = $CategoriaController->listaDespesa();
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'getCategoriaReceita':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $CategoriaController = new CategoriaController;
+
+                    $resposta = $CategoriaController->listaReceita();
                 } else {
 
                     return $Resposta->modeloRespostaErro(
@@ -49,7 +68,7 @@ class Controller
             case 'login':
 
                 $UsuariosController = new UsuariosController;
-                $resposta = $UsuariosController->validarLog($data); 
+                $resposta = $UsuariosController->validarLog($data);
 
                 break;
 
@@ -79,7 +98,6 @@ class Controller
                     $resposta = $UsuariosController->cadastrarPagamento(
                         $data
                     );
-
                 } else {
 
                     return $Resposta->modeloRespostaErro(
@@ -175,6 +193,44 @@ class Controller
                     $CategoriaController = new CategoriaController;
 
                     $resposta = $CategoriaController->lancarCategoria($data);
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'editarCategoria':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $CategoriaController = new CategoriaController;
+
+                    $resposta = $CategoriaController->editarCategoria($id, $data);
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'deletarCategoria':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $CategoriaController = new CategoriaController;
+
+                    $resposta = $CategoriaController->deletando($id, $data);
                 } else {
 
                     return $Resposta->modeloRespostaErro(

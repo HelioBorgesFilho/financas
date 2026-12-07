@@ -25,7 +25,9 @@ class Resposta {
 
             'receita' => ['tipo' => 'Escolha uma descrição.', 'descricao' => 'Escolha uma descrição.', 'valor_centavos' => 'Campo é um numero inteiro.', 'data' => 'Escolha uma descrição.', 'categoria' => 'Campo é um numero inteiro.', 'em_nome_de_id' => 'Campo é um numero inteiro.', 'lancado_por_id' => 'Campo é um numero inteiro.'],
 
-            'categoria' => ['nome' => 'Informe um nome com pelo menos 2 letras.', 'tipo' => 'Escolha o tipo despesa ou receita.'],
+            'categoria' => ['nome' => 'Informe um nome com pelo menos 2 letras.', 'tipo' => 'Escolha o tipo despesa ou receita.', 'grupo_familia' => 'Campo é um numero inteiro.'],
+
+            'editarCategoria' => ['nome' => 'Informe um nome com pelo menos 2 letras.', 'codigo' => 'Campo é um numero inteiro.'],
         ];
 
         $mensagem = '';

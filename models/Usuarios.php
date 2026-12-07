@@ -173,9 +173,9 @@ class Usuarios {
         }
     }
 
-    public function detalhes($id) {
+    public function detalhes(int $id) {
 
-        $sql = 'SELECT id, nome, email, email_pendente, url_foto, cor, idade, assinatura FROM usuarios WHERE id = :id';
+        $sql = 'SELECT id, nome, email, email_pendente, id_familia, url_foto, cor, idade, assinatura FROM usuarios WHERE id = :id';
 
         $stmt = $this->db->prepare($sql);
         $stmt->bindValue(':id', $id);

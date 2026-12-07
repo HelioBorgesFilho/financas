@@ -176,9 +176,13 @@ switch ($method) {
 
             case 'categorias':
 
-                if ($numberOfRoute === 2) {
+                if ($numberOfRoute === 3 && $route[2] == 'receitas') {
 
-                    $response = $controller->mainController('getCategoria'); // teste, remover depois
+                    $response = $controller->mainController('getCategoriaReceita');
+
+                } elseif ($numberOfRoute === 3 && $route[2] == 'despesas'){
+
+                    $response = $controller->mainController('getCategoriaDespesa');
 
                 } else {
                     $response = $controller->mainController('error');
@@ -379,6 +383,17 @@ switch ($method) {
 
                 break;
 
+            case 'categorias':
+
+                if ($numberOfRoute === 3 && ctype_digit($route[2])) {
+
+                    $response = $controller->mainController('deletarCategoria', $content, $route[2]);
+                } else {
+                    $response = $controller->mainController('error');
+                }
+
+                break;
+
             default:
 
                 $response = $controller->mainController('error');
@@ -433,6 +448,18 @@ switch ($method) {
                     $idForma = $route[2];
 
                     $response = $controller->mainController('editarFormaPagamento', $content, $idForma);
+                } else {
+                    $response = $controller->mainController('error');
+                }
+
+                break;
+
+            case 'categorias':
+
+                if ($numberOfRoute === 3 && ctype_digit($route[2])) {
+
+                    $response = $controller->mainController('editarCategoria', $content, $route[2]);
+
                 } else {
                     $response = $controller->mainController('error');
                 }
