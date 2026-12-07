@@ -126,7 +126,7 @@ class CategoriaService {
         
         foreach($listar as $lista){
 
-            if($idCategoria != $lista['id'] && $lista['codigo'] >= $data['codigo'] && $lista["codigo"] != null){
+            if($idCategoria != $lista['id'] && $lista['codigo'] <= $data['codigo'] && $lista["codigo"] != null){
                 $data['codigo'] = $data['codigo'] + 1;
 
                 $CategoriaLancamento->atualizarCodigo($lista['id'], $data['codigo']);
