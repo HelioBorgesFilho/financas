@@ -104,7 +104,7 @@ class CategoriaController
         return $Resposta->resposta(200, $listaCategoria);
     }
 
-    public function editarCategoria(int $idCodigo, array $data) : array {
+    public function editarCategoria(int $idCategoria, array $data) : array {
 
         $Resposta = new Resposta;
         $Validacao = new Validacao;
@@ -123,7 +123,7 @@ class CategoriaController
 
                 $CategoriaService = new CategoriaService;
 
-                $retorno = $CategoriaService->atualizarCategoria($idCodigo, $data);
+                $retorno = $CategoriaService->atualizarCategoria($idCategoria, $data);
 
                 if ($retorno['codigo'] == 200) {
 

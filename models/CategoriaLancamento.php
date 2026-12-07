@@ -29,6 +29,23 @@ class CategoriaLancamento
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
 
+    public function atualizarCodigo(int $id, int $codigo): array
+    {
+
+        $sql = 'UPDATE categoria_lancamentos SET codigo = :codigo WHERE id = :id';
+            $stmt = $this->db->prepare($sql);
+            $stmt->bindValue(':id', $id);
+            $stmt->bindValue(':codigo', $codigo);
+
+            $stmt->execute();
+
+            return [
+                'status' => true,
+                'mensagem' => 'Alteração efetuada.'
+            ];
+
+    }
+
     public function cadastrarCategoria(int $idUsuario, array $data)
     {
 
@@ -51,10 +68,11 @@ class CategoriaLancamento
 
         try {
 
-            $sql = 'UPDATE categoria_lancamentos SET nome = :nome, usuario_editor_id = :usuario_editor_id, data_edicao = :data_edicao WHERE id = :id';
+            $sql = 'UPDATE categoria_lancamentos SET nome = :nome, usuario_editor_id = :usuario_editor_id, data_edicao = :data_edicao, codigo = :codigo WHERE id = :id';
             $stmt = $this->db->prepare($sql);
             $stmt->bindValue(':id', $id);
             $stmt->bindValue(':nome', $data['nome']);
+            $stmt->bindValue(':codigo', $data['codigo']);
             $stmt->bindValue(':usuario_editor_id', $idUsuario);
             $stmt->bindValue(':data_edicao', time());
 

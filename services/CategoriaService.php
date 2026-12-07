@@ -74,7 +74,7 @@ class CategoriaService {
         return ['codigo' => 409, 'mensagem' => 'Já existe uma categoria de ' . $data['tipo'] .' com esse nome.', 'status' => 'categoria_duplicada'];
     }
 
-    public function atualizarCategoria(int $idCodigo, array $data) {
+    public function atualizarCategoria(int $idCategoria, array $data) {
 
         $idUsuario = $_SESSION['usuario_id'];
 
@@ -84,9 +84,13 @@ class CategoriaService {
 
         foreach($listar as $lista){
 
-            if($data['nome'] == $lista['nome']){
+            if($data['nome'] == $lista['nome'] && $lista['id'] != $idCategoria){
 
                 return ['codigo' => 409, 'mensagem' => 'Nome de categoria já existe.', 'status' => 'categoria_duplicada'];
+            }
+            if($lista['id'] == $idCategoria && $lista['codigo'] === null){
+
+                return ['codigo' => 403, 'mensagem' => 'As categorias padrão não podem ser alteradas.', 'status' => 'sem_permissao'];
             }
         }
 
@@ -95,11 +99,16 @@ class CategoriaService {
 
         foreach($listar as $lista){
 
-            if($lista['codigo'] == $idCodigo){
+            if($lista['id'] == $idCategoria){
 
                 $editado = $CategoriaLancamento->edicao($idUsuario, $lista['id'] ,$data);
 
                 if($editado['status']){
+
+                    if($lista['codigo'] != $data['codigo']){
+
+                        $this->atualizarCodigo($idUsuario, $idCategoria, $data, $listar);
+                    }
 
                     return ['codigo' => 200, 'mensagem' => $editado['mensagem']];
                 }
@@ -109,6 +118,20 @@ class CategoriaService {
         }
 
         return ['codigo' => 404, 'mensagem' => 'Categoria não encontrada.', 'status' => 'nao_encontrado'];
+    }
+
+    public function atualizarCodigo(int $idUsuario, int $idCategoria, array $data, array $listar) : void {
+
+        $CategoriaLancamento = new CategoriaLancamento;   
+        
+        foreach($listar as $lista){
+
+            if($idCategoria != $lista['id'] && $lista['codigo'] >= $data['codigo'] && $lista["codigo"] != null){
+                $data['codigo'] = $data['codigo'] + 1;
+
+                $CategoriaLancamento->atualizarCodigo($lista['id'], $data['codigo']);
+            }
+        }
     }
 
     public function excluirCategoria(int $id, int $idUsuario){
