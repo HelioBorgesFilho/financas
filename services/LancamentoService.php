@@ -42,7 +42,7 @@ class LancamentoService
 
                         foreach($listar as $lista){
 
-                            if ($lista['codigo'] == $data['categoria'] && $lista['tipo'] == $data['tipo']) {
+                            if ($lista['id'] == $data['categoria'] && $lista['tipo'] == $data['tipo']) {
 
                                 $Lancamento = new Lancamento;
 
