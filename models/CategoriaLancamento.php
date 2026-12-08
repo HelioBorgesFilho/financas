@@ -104,7 +104,7 @@ class CategoriaLancamento
 
             return [
                 'codigo' => 200,
-                'mensagem' => 'Deletado.'
+                'mensagem' => ['mensagem' => 'Deletado.']
             ];
         } catch (\PDOException $e) {
             return [

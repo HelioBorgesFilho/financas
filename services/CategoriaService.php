@@ -20,7 +20,7 @@ class CategoriaService {
 
             if($grupoUsuario['id_familia'] != $data['grupo_familia']){
 
-                return ['codigo' => 403, 'mensagem' => 'Usuario não pertence ao grupo familia informado.', 'status' => 'categoria_duplicada']; 
+                return ['codigo' => 403, 'mensagem' => 'Usuario não pertence ao grupo familia informado.', 'status' => 'grupo_incorreto']; 
             }
         }
 
@@ -68,7 +68,7 @@ class CategoriaService {
 
             $cadastrarCategoria = $CategoriaLancamento->cadastrarCategoria($idUsuario, $data);
 
-            return ['codigo' => 200, 'mensagem' => ['id' => $cadastrarCategoria, 'codigo' => $data['codigo'], 'nome' => $data['nome'], 'tipo' => $data['tipo'], 'padrao' => false]];
+            return ['codigo' => 200, 'mensagem' => ['mensagem' => ['id' => $cadastrarCategoria, 'codigo' => $data['codigo'], 'nome' => $data['nome'], 'tipo' => $data['tipo'], 'padrao' => false]]];
         }
 
         return ['codigo' => 409, 'mensagem' => 'Já existe uma categoria de ' . $data['tipo'] .' com esse nome.', 'status' => 'categoria_duplicada'];
@@ -110,7 +110,7 @@ class CategoriaService {
                         $this->atualizarCodigo($idUsuario, $idCategoria, $data, $listar);
                     }
 
-                    return ['codigo' => 200, 'mensagem' => $editado['mensagem']];
+                    return ['codigo' => 200, 'mensagem' => ['mensagem' => ['id' => $lista['id'], 'codigo' => $data['codigo'], 'nome' => $data['nome'], 'tipo' => $lista['tipo'], 'padrao' => false]]];
                 }
 
                 return ['codigo' => 500, 'mensagem' => $editado['mensagem']];
@@ -169,11 +169,10 @@ class CategoriaService {
                         return $CategoriaLancamento->marcarComoDeletada($id);
                     }
                 }
-                return ['codigo' => 422, 'mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento']; 
             }
             return $CategoriaLancamento->excluirDefinitivamente($id);
         }
         
-        return ['codigo' => 422, 'mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento'];       
+        return ['codigo' => 422, 'mensagem' =>  ['mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento']];       
     }
 }
