@@ -28,32 +28,46 @@ class LancamentoService
 
                     $data['forma_pagamento_id'] = array_key_exists('forma_pagamento_id', $data) ? trim($data['forma_pagamento_id']) : null;
 
+                    $formaCorreta = false;
+
                     foreach ($listFormaPagamento as $formas) {
 
                         if ($formas['id'] == $data['forma_pagamento_id']) {
 
-                            $Lancamento = new Lancamento;
+                            $formaCorreta = true;
+                        }
+                    }
 
-                            $data['tipo'] = trim($data['tipo']);
-                            $data['valor_centavos'] = trim($data['valor_centavos']);
-                            $data['descricao'] = trim($data['descricao']);
-                            $data['local'] = trim($data['local']);
-                            $data['data'] = \DateTimeImmutable::createFromFormat('!d-m-Y', $data['data'])->format('Y-m-d');
-                            $data['data'] = strtotime(trim($data['data']));
-                            $data['categoria'] = trim($data['categoria']);
-                            $data['em_nome_de_id'] = trim($data['em_nome_de_id']);
-                            $data['lancado_por_id'] = trim($data['lancado_por_id']);
-                            $data['em_nome_de_id'] = trim($data['em_nome_de_id']);
-                            $data['repeticao'] = array_key_exists('repeticao', $data) ? trim($data['repeticao']) : null;
-                            $data['comprovante_ids'] = array_key_exists('comprovante_ids', $data) ? $data['comprovante_ids'] : null;
+                    if($formaCorreta){
 
-                            $lancar = $Lancamento->salvar($data);
+                        foreach($listar as $lista){
 
-                            if($lancar['status']){
+                            if ($lista['id'] == $data['categoria'] && $lista['tipo'] == $data['tipo']) {
 
-                                return ['codigo' => 200, 'mensagem' => ['mensagem' => 'Lançamento registrado']];
+                                $Lancamento = new Lancamento;
+
+                                $data['tipo'] = trim($data['tipo']);
+                                $data['valor_centavos'] = trim($data['valor_centavos']);
+                                $data['descricao'] = trim($data['descricao']);
+                                $data['local'] = trim($data['local']);
+                                $data['data'] = \DateTimeImmutable::createFromFormat('!d-m-Y', $data['data'])->format('Y-m-d');
+                                $data['data'] = strtotime(trim($data['data']));
+                                $data['categoria'] = trim($data['categoria']);
+                                $data['em_nome_de_id'] = trim($data['em_nome_de_id']);
+                                $data['lancado_por_id'] = trim($data['lancado_por_id']);
+                                $data['em_nome_de_id'] = trim($data['em_nome_de_id']);
+                                $data['repeticao'] = array_key_exists('repeticao', $data) ? trim($data['repeticao']) : null;
+                                $data['comprovante_ids'] = array_key_exists('comprovante_ids', $data) ? $data['comprovante_ids'] : null;
+
+                                $lancar = $Lancamento->salvar($data);
+
+                                if ($lancar['status']) {
+
+                                    return ['codigo' => 200, 'mensagem' => ['mensagem' => ['mensagem' => 'Lançamento registrado']]];
+                                }
                             }
                         }
+                        return ['codigo' => 403, 'mensagem' => 'Categoria não pertence ao usuario ou tipo diferente.', 'status' => 'erro_lancamento'];
                     }
 
                     return ['codigo' => 401, 'mensagem' => 'Forma de pagamento desconhecida.', 'status' => 'erro_lancamento'];

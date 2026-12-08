@@ -107,4 +107,19 @@ class Lancamento
             ];
         }
     }
+
+    public function detalhes(int $idUsuario)
+    {
+
+        $sql = 'SELECT * FROM lancamentos WHERE usuario_lancamento_id = :usuario_lancamento_id';
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':usuario_lancamento_id', $idUsuario, \PDO::PARAM_INT);
+        $stmt->execute();
+        $dados = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        return [
+            'status' => true,
+            'dados' => $dados
+        ];
+    }
 }
