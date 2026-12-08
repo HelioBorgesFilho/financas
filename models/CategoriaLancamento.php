@@ -131,7 +131,7 @@ class CategoriaLancamento
         } catch (\PDOException $e) {
             return [
                 'codigo' => 500,
-                'mensagem' => 'Erro interno.'
+                'mensagem' => ['mensagem' => 'Erro interno.']
             ];
         }
     }

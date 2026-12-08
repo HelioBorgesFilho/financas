@@ -41,7 +41,7 @@ class LancamentoController
 
                         if($novoLancamento['codigo'] == 200){
 
-                            return $Resposta->resposta($novoLancamento['codigo'], 'sucesso');
+                            return $Resposta->resposta($novoLancamento['codigo'], ['mensagem' => 'sucesso']);
                         }
 
                         return $Resposta->modeloRespostaErro($novoLancamento['codigo'], $novoLancamento['mensagem'], $novoLancamento['status']);

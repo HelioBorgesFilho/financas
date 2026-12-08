@@ -173,6 +173,6 @@ class CategoriaService {
             return $CategoriaLancamento->excluirDefinitivamente($id);
         }
         
-        return ['codigo' => 422, 'mensagem' =>  ['mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento']];       
+        return ['codigo' => 422, 'mensagem' => 'Categoria não encontrada.', 'motivo' => 'erro_lancamento'];       
     }
 }
