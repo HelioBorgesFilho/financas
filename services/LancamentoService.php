@@ -32,7 +32,7 @@ class LancamentoService
 
                     foreach ($listFormaPagamento as $formas) {
 
-                        if ($formas['id'] == $data['forma_pagamento_id']) {
+                        if (($data['tipo'] == 'receita') || ($formas['id'] == $data['forma_pagamento_id'])) {
 
                             $formaCorreta = true;
                         }
