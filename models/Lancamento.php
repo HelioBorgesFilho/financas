@@ -122,4 +122,19 @@ class Lancamento
             'dados' => $dados
         ];
     }
+
+    public function listarPorPeriodo(int $de, int $ate, int $idUsuario) {
+        
+        $sql = 'SELECT * FROM lancamentos WHERE usuario_lancamento_id = :idUsuario AND data BETWEEN :de AND :ate';
+
+        $stmt = $this->db->prepare($sql);
+
+        $stmt->bindValue(':de', $de, \PDO::PARAM_INT);
+        $stmt->bindValue(':ate', $ate, \PDO::PARAM_INT);
+        $stmt->bindValue(':idUsuario', $idUsuario, \PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    } 
 }

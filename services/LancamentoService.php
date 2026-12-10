@@ -82,4 +82,92 @@ class LancamentoService
 
         return ['codigo' => 401, 'mensagem' => 'Usuario diferente do logado.'];
     }
+
+    public function lancamentosPeriodoService(int $de, int $ate) {
+
+        $Lancamento = new Lancamento;
+
+        $idUsuario = $_SESSION['usuario_id'];
+
+        $listar = $Lancamento->listarPorPeriodo($de, $ate, $idUsuario);
+
+        $quantidadeSaidas = 0;
+        $quantidadeEntradas = 0;
+        $saidasCentavos = 0;
+        $entradasCentavos = 0;
+
+        $arrayLancamentos = [];
+
+        if(!empty($listar)){            
+
+            foreach($listar as $lista){
+
+                if($lista['tipo'] == 'despesa'){
+
+                    $saidasCentavos = $saidasCentavos + $lista['valor_centavos'];
+                    $quantidadeSaidas ++;
+
+                    $arrayLancamentos[] = [
+                        'id' => $lista['id'],
+                        'tipo' => $lista['tipo'],
+                        'valor_centavos' => $lista['valor_centavos'],
+                        'descricao' => $lista['descricao'],
+                        'local' => $lista['local'],
+                        'data' => date('Y-m-d', $lista['data']),
+                        'categoria' => $lista['categoria_id'],
+                        'forma_pagamento' => $lista['forma_pagamento_id'],
+                        'em_nome_de' => $lista['usuario_atrubuido_id'],
+                        'lancado_por' => $lista['usuario_lancamento_id'],
+                        'criado_em' => date('Y-m-d', $lista['data']),
+                        'repeticao' => $lista['repeticao'],
+                        'comprovantes' => $lista['comprovantes_ids'],
+                    ];
+                }
+                if($lista['tipo'] == 'receita'){
+
+                    $entradasCentavos = $entradasCentavos + $lista['valor_centavos'];
+                    $quantidadeEntradas ++;
+
+                    $arrayLancamentos[] = [
+                        'id' => $lista['id'],
+                        'tipo' => $lista['tipo'],
+                        'valor_centavos' => $lista['valor_centavos'],
+                        'descricao' => $lista['descricao'],
+                        'local' => $lista['local'],
+                        'data' => date('Y-m-d', $lista['data']),
+                        'categoria' => $lista['categoria_id'],
+                        'em_nome_de' => $lista['usuario_atrubuido_id'],
+                        'lancado_por' => $lista['usuario_lancamento_id'],
+                        'criado_em' => date('Y-m-d', $lista['data']),
+                        'repeticao' => $lista['repeticao'],
+                        'comprovantes' => $lista['comprovantes_ids'],
+                    ];                    
+                }                
+            }
+        }
+
+        $dePeriodo = new \DateTime(date('Y-m-d', $de));
+        $atePeriodo = new \DateTime(date('Y-m-d', $ate));
+
+        $periodo = $dePeriodo->diff($atePeriodo);
+
+        return [
+            'codigo' => 200,
+            'mensagem' => [
+                'periodo' => [
+                    'de' => date('Y-m-d', $de),
+                    'ate' => date('Y-m-d', $ate),
+                    'periodo' => $periodo->days
+                ],
+                'resumo' => [
+                    'entradas_centavos' => $entradasCentavos,
+                    'saidas_centavos' => $saidasCentavos,
+                    'saldo_centavos' => $entradasCentavos - $saidasCentavos,
+                    'quantidade_entradas' => $quantidadeEntradas,
+                    'quantidade_saidas' => $quantidadeSaidas
+                ],
+                'itens' => $arrayLancamentos
+            ]
+        ];
+    }
 }
