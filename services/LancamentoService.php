@@ -5,6 +5,7 @@ namespace services;
 use models\CategoriaLancamento;
 use models\FormaPagamento;
 use models\Lancamento;
+use models\Usuarios;
 
 class LancamentoService
 {
@@ -43,6 +44,10 @@ class LancamentoService
                         foreach($listar as $lista){
 
                             if ($lista['id'] == $data['categoria'] && $lista['tipo'] == $data['tipo']) {
+
+                                if ($data['tipo'] == 'receita'){
+                                    $data['forma_pagamento_id'] = null;
+                                }
 
                                 $Lancamento = new Lancamento;
 
@@ -83,9 +88,34 @@ class LancamentoService
         return ['codigo' => 401, 'mensagem' => 'Usuario diferente do logado.'];
     }
 
+    public function categoria(int $idCategoria, array $listarCategorias){
+
+        foreach($listarCategorias as $categoria){
+
+            if($idCategoria == $categoria['id']){
+
+                return $categoria['nome'];
+            }
+        }
+    }
+
+    public function pagamento(int $idpagamento, array $listarPagamento){
+
+        foreach($listarPagamento as $pagamento){
+
+            if($idpagamento == $pagamento['id']){
+
+                return ['nome' => $pagamento['nome'], 'tipo' => $pagamento['tipo']];
+            }
+        }
+    }
+
     public function lancamentosPeriodoService(int $de, int $ate) {
 
         $Lancamento = new Lancamento;
+        $FormaPagamento = new FormaPagamento;
+        $CategoriaLancamento = new CategoriaLancamento;
+        $Usuarios = new Usuarios;
 
         $idUsuario = $_SESSION['usuario_id'];
 
@@ -98,9 +128,15 @@ class LancamentoService
 
         $arrayLancamentos = [];
 
-        if(!empty($listar)){            
+        if(!empty($listar)){   
+            
+            $listarCategorias = $CategoriaLancamento->listar($idUsuario);
+            $listFormaPagamento = $FormaPagamento->metodosPagamentos($idUsuario);
 
             foreach($listar as $lista){
+
+                $listarUsuarioAtrubuido = $Usuarios->detalhes($lista['usuario_atrubuido_id']);
+                $listarUsuarioLancador = $Usuarios->detalhes($lista['usuario_lancamento_id']);
 
                 if($lista['tipo'] == 'despesa'){
 
@@ -114,10 +150,10 @@ class LancamentoService
                         'descricao' => $lista['descricao'],
                         'local' => $lista['local'],
                         'data' => date('Y-m-d', $lista['data']),
-                        'categoria' => $lista['categoria_id'],
-                        'forma_pagamento' => $lista['forma_pagamento_id'],
-                        'em_nome_de' => $lista['usuario_atrubuido_id'],
-                        'lancado_por' => $lista['usuario_lancamento_id'],
+                        'categoria' => ['id' => $lista['categoria_id'], 'nome' => $this->categoria($lista['categoria_id'], $listarCategorias)],
+                        'forma_pagamento' => ['id' => $lista['forma_pagamento_id'], 'nome' => $this->pagamento($lista['forma_pagamento_id'], $listFormaPagamento)['nome'], 'tipo' => $this->pagamento($lista['forma_pagamento_id'], $listFormaPagamento)['tipo']],
+                        'em_nome_de' => ['id' => $lista['usuario_atrubuido_id'], 'nome' => $listarUsuarioAtrubuido['nome']],
+                        'lancado_por' => ['id' => $lista['usuario_lancamento_id'], 'nome' => $listarUsuarioLancador['nome']],
                         'criado_em' => date('Y-m-d', $lista['data']),
                         'repeticao' => $lista['repeticao'],
                         'comprovantes' => $lista['comprovantes_ids'],
@@ -135,9 +171,9 @@ class LancamentoService
                         'descricao' => $lista['descricao'],
                         'local' => $lista['local'],
                         'data' => date('Y-m-d', $lista['data']),
-                        'categoria' => $lista['categoria_id'],
-                        'em_nome_de' => $lista['usuario_atrubuido_id'],
-                        'lancado_por' => $lista['usuario_lancamento_id'],
+                        'categoria' => ['id' => $lista['categoria_id'], 'nome' => $this->categoria($lista['categoria_id'], $listarCategorias)],
+                        'em_nome_de' => ['id' => $lista['usuario_atrubuido_id'], 'nome' => $listarUsuarioAtrubuido['nome']],
+                        'lancado_por' => ['id' => $lista['usuario_lancamento_id'], 'nome' => $listarUsuarioLancador['nome']],
                         'criado_em' => date('Y-m-d', $lista['data']),
                         'repeticao' => $lista['repeticao'],
                         'comprovantes' => $lista['comprovantes_ids'],
@@ -152,12 +188,12 @@ class LancamentoService
         $periodo = $dePeriodo->diff($atePeriodo);
 
         return [
-            'codigo' => 200,
+            'codigo' => empty($listar) ? 404 : 200,
             'mensagem' => [
                 'periodo' => [
                     'de' => date('Y-m-d', $de),
                     'ate' => date('Y-m-d', $ate),
-                    'periodo' => $periodo->days
+                    'periodo' => $periodo->days + 1
                 ],
                 'resumo' => [
                     'entradas_centavos' => $entradasCentavos,

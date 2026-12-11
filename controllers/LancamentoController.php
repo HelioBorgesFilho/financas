@@ -91,7 +91,7 @@ class LancamentoController
         return $Resposta->modeloRespostaErro(403,  ['erro' => 'Esse lançamento não existe.'], 'nao_encontrado');
     }
 
-    function validarData(string $data): bool
+    function validarData(?string $data): bool
     {
         if (!is_string($data)) {
             return false;
@@ -103,7 +103,8 @@ class LancamentoController
             && $dataFormatada->format('Y-m-d') === $data;
     }
 
-    public function lancamentosPeriodo() {
+    public function lancamentosPeriodo()
+    {
 
         $Resposta = new Resposta;
 
@@ -111,10 +112,12 @@ class LancamentoController
         $ate = $_GET['ate'] ?? null;
 
         if (!$this->validarData($de) || !$this->validarData($ate)) {
-            return [ 'mensagem' =>[
+            return [
                 'codigo' => 422,
-                'mensagem' => 'Informe datas válidas no formato Y-m-d.',
-            ]];
+                'mensagem' => [
+                    'mensagem' => 'Informe datas válidas no formato Y-m-d.',
+                ]
+            ];
         }
 
         $de = strtotime($de . ' 00:00:00');
@@ -122,8 +125,8 @@ class LancamentoController
 
         if ($de > $ate) {
             return [
+                'codigo' => 422,
                 'mensagem' => [
-                    'codigo' => 422,
                     'mensagem' => 'Escolha um período válido.',
                     'campo' => ['ate' => 'O mês final precisa ser o mesmo do inicial ou depois dele.']
                 ]

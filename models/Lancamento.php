@@ -134,7 +134,7 @@ class Lancamento
         $stmt->bindValue(':idUsuario', $idUsuario, \PDO::PARAM_INT);
 
         $stmt->execute();
-
+        
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     } 
 }

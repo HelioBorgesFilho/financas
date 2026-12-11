@@ -258,7 +258,7 @@ switch ($method) {
 
                     $response = $controller->mainController('getLancamentos', $content, $idForma);
 
-                } elseif ($numberOfRoute === 2 && isset($_GET['de']) && isset($_GET['ate'])) {
+                } elseif ($numberOfRoute === 2) {
 
                     $response = $controller->mainController('getLancamentosPeriodo', '/saude?mes=' . $_GET['mes']);
 
