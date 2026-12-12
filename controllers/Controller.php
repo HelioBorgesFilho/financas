@@ -20,7 +20,7 @@ class Controller
         return true;
     }
 
-    public function mainController($option, $data = [], $id = null)
+    public function mainController(string $option, $data = [], $id = null)
     {
         $AuthMiddleware = new AuthMiddleware;
         $Resposta = new Resposta;
@@ -231,6 +231,44 @@ class Controller
                     $CategoriaController = new CategoriaController;
 
                     $resposta = $CategoriaController->deletando($id, $data);
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'getLancamentos':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $LancamentoController = new LancamentoController;
+
+                    $resposta = $LancamentoController->getLancamentos($id);
+                } else {
+
+                    return $Resposta->modeloRespostaErro(
+                        $acesso['codigo'],
+                        $acesso['mensagem'],
+                    );
+                }
+
+                break;
+
+            case 'getLancamentosPeriodo':
+
+                $acesso = $AuthMiddleware->validarAcesso();
+
+                if ($acesso['status']) {
+
+                    $LancamentoController = new LancamentoController;
+
+                    $resposta = $LancamentoController->lancamentosPeriodo();
                 } else {
 
                     return $Resposta->modeloRespostaErro(

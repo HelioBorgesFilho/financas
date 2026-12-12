@@ -250,6 +250,24 @@ switch ($method) {
 
                 break;
 
+            case 'lancamentos':
+
+                if ($numberOfRoute === 3 && ctype_digit($route[2])) {
+
+                    $idForma = $route[2];
+
+                    $response = $controller->mainController('getLancamentos', $content, $idForma);
+
+                } elseif ($numberOfRoute === 2) {
+
+                    $response = $controller->mainController('getLancamentosPeriodo', '/saude?mes=' . $_GET['mes']);
+
+                } else {
+                    $response = $controller->mainController('error');
+                }
+
+                break;
+
             case 'eu':
 
                 if ($numberOfRoute === 2 && $route[1] === 'eu') {
