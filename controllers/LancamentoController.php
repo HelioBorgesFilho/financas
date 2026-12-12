@@ -6,6 +6,9 @@ use controllers\Resposta;
 use controllers\Validacao;
 use services\LancamentoService;
 use models\Lancamento;
+use models\FormaPagamento;
+use models\Usuarios;
+use models\CategoriaLancamento;
 
 class LancamentoController
 {
@@ -86,7 +89,74 @@ class LancamentoController
         }
         if (!empty($lancamentosusuario)) {
 
-            return $Resposta->resposta(200, $lancamentosusuario);
+            $CategoriaLancamento = new CategoriaLancamento;
+            $Usuarios = new Usuarios;
+            
+            $listarCategorias = $CategoriaLancamento->listar($idUsuario);
+
+            foreach($listarCategorias as $list){
+
+                if($list['id'] == $lancamentosusuario['categoria_id']){
+                    $lancamentosusuario['categoria_id'] = ['id' => $list['id'], 'nome' => $list['nome']];
+                }
+            }
+
+            if($lancamentosusuario['tipo'] != 'receita'){
+
+                $FormaPagamento = new FormaPagamento;
+
+                $listFormaPagamento = $FormaPagamento->metodosPagamentos($idUsuario);
+
+                foreach($listFormaPagamento as $lista){
+
+                    if($lista['id'] == $lancamentosusuario['forma_pagamento_id']){
+                        $lancamentosusuario['forma_pagamento_id'] = ['id' => $lista['id'], 'nome' => $lista['nome'],  'tipo' => $lista['tipo']];
+                    }
+                }
+            }
+            
+            $listarUsuarioAtrubuido = $Usuarios->detalhes($lancamentosusuario['usuario_atrubuido_id']);
+            $listarUsuarioLancador = $Usuarios->detalhes($lancamentosusuario['usuario_lancamento_id']);
+
+            $lancamentosusuario['em_nome_de'] = $listarUsuarioAtrubuido['nome'];
+            $lancamentosusuario['lancado_por'] = $listarUsuarioLancador['nome'];
+
+            if($lancamentosusuario['tipo'] != 'receita'){
+
+                $arrayLancamentos = [
+                    'id' => $lancamentosusuario['id'],
+                    'tipo' => $lancamentosusuario['tipo'],
+                    'valor_centavos' => $lancamentosusuario['valor_centavos'],
+                    'descricao' => $lancamentosusuario['descricao'],
+                    'local' => $lancamentosusuario['local'],
+                    'data' => date('Y-m-d', $lancamentosusuario['data']),
+                    'categoria' => $lancamentosusuario['categoria_id'],
+                    'forma_pagamento' => $lancamentosusuario['forma_pagamento_id'],
+                    'em_nome_de' => ['id' => $lancamentosusuario['usuario_atrubuido_id'], 'nome' => $listarUsuarioAtrubuido['nome']],
+                    'lancado_por' => ['id' => $lancamentosusuario['usuario_lancamento_id'], 'nome' => $listarUsuarioLancador['nome']],
+                    'criado_em' => date('Y-m-d', $lancamentosusuario['data']),
+                    'repeticao' => $lancamentosusuario['repeticao'],
+                    'comprovantes' => $lancamentosusuario['comprovantes_ids'],
+                ];
+            } else {
+
+                $arrayLancamentos = [
+                    'id' => $lancamentosusuario['id'],
+                    'tipo' => $lancamentosusuario['tipo'],
+                    'valor_centavos' => $lancamentosusuario['valor_centavos'],
+                    'descricao' => $lancamentosusuario['descricao'],
+                    'local' => $lancamentosusuario['local'],
+                    'data' => date('Y-m-d', $lancamentosusuario['data']),
+                    'categoria' => $lancamentosusuario['categoria_id'],
+                    'em_nome_de' => ['id' => $lancamentosusuario['usuario_atrubuido_id'], 'nome' => $listarUsuarioAtrubuido['nome']],
+                    'lancado_por' => ['id' => $lancamentosusuario['usuario_lancamento_id'], 'nome' => $listarUsuarioLancador['nome']],
+                    'criado_em' => date('Y-m-d', $lancamentosusuario['data']),
+                    'repeticao' => $lancamentosusuario['repeticao'],
+                    'comprovantes' => $lancamentosusuario['comprovantes_ids'],
+                ];
+            }            
+
+            return $Resposta->resposta(200, $arrayLancamentos);
         }
         return $Resposta->modeloRespostaErro(403,  ['erro' => 'Esse lançamento não existe.'], 'nao_encontrado');
     }

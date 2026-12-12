@@ -113,9 +113,6 @@ class LancamentoService
     public function lancamentosPeriodoService(int $de, int $ate) {
 
         $Lancamento = new Lancamento;
-        $FormaPagamento = new FormaPagamento;
-        $CategoriaLancamento = new CategoriaLancamento;
-        $Usuarios = new Usuarios;
 
         $idUsuario = $_SESSION['usuario_id'];
 
@@ -129,6 +126,10 @@ class LancamentoService
         $arrayLancamentos = [];
 
         if(!empty($listar)){   
+
+            $FormaPagamento = new FormaPagamento;
+            $CategoriaLancamento = new CategoriaLancamento;
+            $Usuarios = new Usuarios;
             
             $listarCategorias = $CategoriaLancamento->listar($idUsuario);
             $listFormaPagamento = $FormaPagamento->metodosPagamentos($idUsuario);
